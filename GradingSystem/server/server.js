@@ -10,10 +10,6 @@ const User = require("./models/user");
 const Course = require("./models/course");
 const path = require('path');
 
-mongoose.set('useNewUrlParser', true);
-mongoose.set('useFindAndModify', false);
-mongoose.set('useCreateIndex', true);
-
 (async function () {
     const PORT = process.env.PORT || 5500;
 	const buildPath = path.join(__dirname, '..', 'build');
@@ -21,10 +17,7 @@ mongoose.set('useCreateIndex', true);
 
     const usersSignup = [];
     const dbUri = `mongodb+srv://${config.databaseUser}:${config.databasePassword}@cluster0.tvwdp.mongodb.net/GradingDB?retryWrites=true&w=majority`;
-    await mongoose.connect(dbUri, {
-        useNewUrlParser: true,
-        useUnifiedTopology: true,
-    });
+    await mongoose.connect(dbUri);
 
     app.use(cors());
     app.use(bodyParser.json());
